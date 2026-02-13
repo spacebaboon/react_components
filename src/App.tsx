@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Button from './components/Button';
 import Input from './components/Input';
+import Dropdown from './components/Dropdown';
+import Modal from './components/Modal';
 import styles from './App.module.css';
 
 function App() {
@@ -8,6 +10,10 @@ function App() {
   const [text, setText] = useState('');
   const [email, setEmail] = useState('');
   const [age, setAge] = useState('');
+  const [fruit, setFruit] = useState('');
+  const [color, setColor] = useState('Blue');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [labelledModalOpen, setLabelledModalOpen] = useState(false);
 
   return (
     <div className={styles.app}>
@@ -116,6 +122,73 @@ function App() {
             placeholder="Input without a label prop"
             onChange={() => {}}
           />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Dropdown</h2>
+
+        <h3>With Placeholder (no selection)</h3>
+        <div className={styles.column}>
+          <Dropdown
+            options={['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry']}
+            selectedOption={fruit}
+            onSelect={setFruit}
+            placeholder="Pick a fruit..."
+          />
+          {fruit && <p>Selected: {fruit}</p>}
+        </div>
+
+        <h3>Pre-selected Option</h3>
+        <div className={styles.column}>
+          <Dropdown
+            options={['Red', 'Green', 'Blue', 'Yellow', 'Purple']}
+            selectedOption={color}
+            onSelect={setColor}
+          />
+          <p>Selected: {color}</p>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Modal</h2>
+
+        <h3>Basic Modal</h3>
+        <div className={styles.row}>
+          <Button onClick={() => setModalOpen(true)}>Open Modal</Button>
+          <Modal
+            isOpen={modalOpen}
+            onClose={() => setModalOpen(false)}
+            aria-label="Example modal"
+          >
+            <h3>Modal Title</h3>
+            <p>Click the overlay or press Escape to close. Focus is trapped inside.</p>
+            <div className={styles.row}>
+              <Button onClick={() => setModalOpen(false)}>Confirm</Button>
+              <Button variant="secondary" onClick={() => setModalOpen(false)}>
+                Cancel
+              </Button>
+            </div>
+          </Modal>
+        </div>
+
+        <h3>With aria-labelledby</h3>
+        <div className={styles.row}>
+          <Button variant="secondary" onClick={() => setLabelledModalOpen(true)}>
+            Open Labelled Modal
+          </Button>
+          <Modal
+            isOpen={labelledModalOpen}
+            onClose={() => setLabelledModalOpen(false)}
+            aria-labelledby="labelled-modal-heading"
+          >
+            <h3 id="labelled-modal-heading">Accessible Heading</h3>
+            <p>
+              This modal uses aria-labelledby to reference the heading above.
+              Screen readers announce the heading when the modal opens.
+            </p>
+            <Button onClick={() => setLabelledModalOpen(false)}>Close</Button>
+          </Modal>
         </div>
       </section>
     </div>
