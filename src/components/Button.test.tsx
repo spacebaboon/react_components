@@ -83,11 +83,11 @@ describe('Button', () => {
     render(
       <Button
         label="Styled"
-        style={{ backgroundColor: 'red', margin: '10px' }}
+        style={{ margin: '10px', letterSpacing: '2px' }}
       />,
     );
     const button = screen.getByRole('button');
-    expect(button).toHaveStyle({ backgroundColor: 'red', margin: '10px' });
+    expect(button).toHaveStyle({ margin: '10px', letterSpacing: '2px' });
   });
 
   it('forwards ref to the underlying button element', () => {
