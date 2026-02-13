@@ -35,3 +35,10 @@
   gap: var(--spacing-sm);
   align-items: center;
 }
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-width: 360px;
+}

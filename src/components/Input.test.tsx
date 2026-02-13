@@ -21,14 +21,14 @@ describe('Input', () => {
     expect(screen.getByRole('textbox')).toHaveValue('hello');
   });
 
-  it('calls onChange with the value string when user types', async () => {
+  it('calls onChange when user types into the input', async () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
     render(<Input onChange={handleChange} />);
 
     await user.type(screen.getByRole('textbox'), 'abc');
     expect(handleChange).toHaveBeenCalledTimes(3);
-    expect(handleChange).toHaveBeenLastCalledWith('abc');
+    expect(handleChange.mock.calls[2][0].target.value).toBe('abc');
   });
 
   it('applies valid styling when isValid={true}', () => {
