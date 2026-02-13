@@ -11,9 +11,7 @@ describe('Input', () => {
 
   it('renders with placeholder text', () => {
     render(<Input onChange={vi.fn()} placeholder="Enter your name" />);
-    expect(
-      screen.getByPlaceholderText('Enter your name'),
-    ).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Enter your name')).toBeInTheDocument();
   });
 
   it('displays the provided value', () => {
@@ -63,11 +61,11 @@ describe('Input', () => {
     );
     expect(screen.getByText('This field is required')).toBeInTheDocument();
     const input = screen.getByRole('textbox');
-    const messageId = input.getAttribute('aria-describedby');
+    const messageId = input.getAttribute('aria-describedby') as string;
     expect(messageId).toBeTruthy();
-    expect(
-      document.getElementById(messageId!),
-    ).toHaveTextContent('This field is required');
+    expect(document.getElementById(messageId)).toHaveTextContent(
+      'This field is required',
+    );
   });
 
   it('does not render validation message when isValid is true or undefined', () => {

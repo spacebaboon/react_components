@@ -9,9 +9,7 @@ describe('Dropdown', () => {
     render(
       <Dropdown options={options} selectedOption="Banana" onSelect={vi.fn()} />,
     );
-    expect(
-      screen.getByRole('button', { name: /Banana/ }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Banana/ })).toBeInTheDocument();
   });
 
   it('renders with placeholder text when no option is selected', () => {
@@ -94,11 +92,7 @@ describe('Dropdown', () => {
     render(
       <div>
         <span>outside</span>
-        <Dropdown
-          options={options}
-          selectedOption="Apple"
-          onSelect={vi.fn()}
-        />
+        <Dropdown options={options} selectedOption="Apple" onSelect={vi.fn()} />
       </div>,
     );
 

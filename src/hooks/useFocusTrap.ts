@@ -11,7 +11,8 @@ function useFocusTrap(
     if (!isActive || !ref.current) return;
 
     const element = ref.current;
-    const focusableElements = element.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+    const focusableElements =
+      element.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
     if (focusableElements.length > 0) {
       focusableElements[0].focus();
     }
@@ -19,7 +20,8 @@ function useFocusTrap(
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Tab') return;
 
-      const focusable = element.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+      const focusable =
+        element.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
       if (focusable.length === 0) return;
 
       const first = focusable[0];

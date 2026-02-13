@@ -118,10 +118,7 @@ function App() {
 
         <h3>Without Label</h3>
         <div className={styles.column}>
-          <Input
-            placeholder="Input without a label prop"
-            onChange={() => {}}
-          />
+          <Input placeholder="Input without a label prop" onChange={() => {}} />
         </div>
       </section>
 
@@ -162,7 +159,10 @@ function App() {
             aria-label="Example modal"
           >
             <h3>Modal Title</h3>
-            <p>Click the overlay or press Escape to close. Focus is trapped inside.</p>
+            <p>
+              Click the overlay or press Escape to close. Focus is trapped
+              inside.
+            </p>
             <div className={styles.row}>
               <Button onClick={() => setModalOpen(false)}>Confirm</Button>
               <Button variant="secondary" onClick={() => setModalOpen(false)}>
@@ -174,7 +174,10 @@ function App() {
 
         <h3>With aria-labelledby</h3>
         <div className={styles.row}>
-          <Button variant="secondary" onClick={() => setLabelledModalOpen(true)}>
+          <Button
+            variant="secondary"
+            onClick={() => setLabelledModalOpen(true)}
+          >
             Open Labelled Modal
           </Button>
           <Modal

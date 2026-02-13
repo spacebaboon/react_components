@@ -65,18 +65,14 @@ function Dropdown({
           setIsOpen(true);
           setFocusedIndex(0);
         } else {
-          setFocusedIndex((prev) =>
-            prev < options.length - 1 ? prev + 1 : 0,
-          );
+          setFocusedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
         }
         break;
       }
       case 'ArrowUp': {
         event.preventDefault();
         if (isOpen) {
-          setFocusedIndex((prev) =>
-            prev > 0 ? prev - 1 : options.length - 1,
-          );
+          setFocusedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
         }
         break;
       }
@@ -99,9 +95,10 @@ function Dropdown({
         <span className={styles.triggerLabel}>
           {selectedOption || placeholder}
         </span>
-        <span aria-hidden="true" className={styles.chevron}>
-          &#9662;
-        </span>
+        <span
+          aria-hidden="true"
+          className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+        />
       </button>
 
       {isOpen && (
