@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import useFocusTrap from '../hooks/useFocusTrap';
 import styles from './Modal.module.css';
 
+const CLOSE_ICON = '\u2715'; // multiplication sign (x)
+
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -68,7 +70,7 @@ function Modal({
           onClick={onClose}
           aria-label="Close"
         >
-          &#10005;
+          {CLOSE_ICON}
         </button>
         {children}
       </div>
